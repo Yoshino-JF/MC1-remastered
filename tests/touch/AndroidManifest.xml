@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.sand.touchtest">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="36"/>
+    <application/>
+    <instrumentation android:name=".TouchProbe" android:targetPackage="local.sand.preview60"/>
+</manifest>

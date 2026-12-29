@@ -1,0 +1,7 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/sand" />
+    <foreground>
+        <!-- Fit the portrait to the central 72 dp of the 108 dp layer. -->
+        <inset android:drawable="@drawable/soldier" android:inset="16.6667%" />
+    </foreground>
+</adaptive-icon>
