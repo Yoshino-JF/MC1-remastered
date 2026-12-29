@@ -23,13 +23,13 @@ if (!(Test-Path out/lab.jks)) {
 Remove-Item Env:MC1_KEYSTORE_PASSWORD
 ```
 
-输出为 `out/Sandstorm-3.4.2-arm64.apk`。可用 `-RetroDroid` 指向兼容层根目录。模拟器构建追加 `-X64`，需要对应的 Rust Android x86_64 标准库。
+输出为 `out/Sandstorm-3.4.2-R2-arm64.apk`。可用 `-RetroDroid` 指向兼容层根目录。模拟器构建追加 `-X64`，需要对应的 Rust Android x86_64 标准库。
 
 ## 验证
 
 ```powershell
 python -m unittest discover -s tests
-python localization/verify.py out/Sandstorm-3.4.2-arm64.apk ../资源/MC1-3.4.2/Modern-Combat-Sandstorm-HD.zip
+python localization/verify.py out/Sandstorm-3.4.2-R2-arm64.apk ../资源/MC1-3.4.2/Modern-Combat-Sandstorm-HD.zip
 ```
 
 独立的 C++ 回归用例位于 `tests/wide_hud.cpp`、`tests/nameplates.cpp` 和 `tests/weapon_hud.cpp`。使用支持 C++17 的编译器分别编译运行。图形回放另需本地提取的 HUD 图集。

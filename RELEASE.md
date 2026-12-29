@@ -1,13 +1,14 @@
-## Sandstorm 3.4.2 · Android ARM64
+## Sandstorm 3.4.2-R2 · Android ARM64
 
-手机用户请下载 **Sandstorm-3.4.2-arm64.apk**。适用于 Android 10 及以上 ARM64 设备。应用显示名为 Sandstorm，内部版本号 20，支持从同签名的 T18 覆盖安装。
+手机用户请下载 **Sandstorm-3.4.2-R2-arm64.apk**。适用于 Android 10 及以上 ARM64 设备。应用显示名为 Sandstorm，内部版本号 21，支持从同签名的 3.4.2 正式版覆盖安装。
 
 - 支持离线单人战役和简体中文界面。
+- R2 将触控与界面统一到 854×480 坐标，3D 视野随屏幕加宽，界面横向拉伸，圆形摇杆会呈椭圆。保留原版移动速度。
 - 适配宽屏摇杆、武器切换、瞄准及无线电字幕，支持多点触控。
 - 正式版隐藏性能浮层和时钟，目标为 60 FPS，实际帧率随设备和场景变化。
 
-已在 Android 17 x86_64 模拟器使用对照包覆盖安装并进入首关。ARM64 手机实际表现和完整战役仍待验证。斜向移动手感正在排查，本版未修改移动速度。
+已在 Android 17 x86_64 模拟器上验证 ARM64 正式包覆盖安装及启动。完整战役仍待验证。测试包使用独立存档，安装正式版不会自动迁移测试进度。
 
-开发者可下载 **MC1-3.4.2-source.zip**，按[构建说明](https://github.com/Yoshino-JF/MC1-remastered/blob/v3.4.2/BUILD.md)准备原始游戏文件。安装包和适配源码的 SHA-256 见 **SHA256SUMS.txt**。
+开发者可下载 **MC1-3.4.2-R2-source.zip**，按[构建说明](https://github.com/Yoshino-JF/MC1-remastered/blob/v3.4.2-R2/BUILD.md)准备原始游戏文件。安装包和适配源码的 SHA-256 见 **SHA256SUMS.txt**。
 
 非官方兼容适配，仅限非商业使用，禁止商业平台转载 APK。第三方内容归各自权利人所有。

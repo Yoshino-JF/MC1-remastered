@@ -44,7 +44,7 @@ $manifest="$project/$variant/AndroidManifest.xml"
 if($Phone60) {
     $appId=if($X64){'local.sand.preview60'}else{'local.sand.phone60'}
     $label='Sandstorm'
-    $version=if($Release){'android:versionCode="20" android:versionName="3.4.2"'}else{'android:versionCode="19" android:versionName="3.4.2-T18"'}
+    $version=if($Release){'android:versionCode="21" android:versionName="3.4.2-R2"'}else{'android:versionCode="19" android:versionName="3.4.2-T18"'}
     $xml=[IO.File]::ReadAllText($manifest).Replace('package="local.sand.engine"',('package="'+$appId+'" '+$version)).Replace('android:name=".Engine"','android:name="local.sand.engine.Engine"').Replace('Sand Engine Lab',$label).Replace('<application ', '<application android:icon="@mipmap/launcher" android:roundIcon="@mipmap/launcher" ').Replace('android:debuggable="true"','android:debuggable="false"')
     if(!$xml.Contains('package="'+$appId+'"') -or !$xml.Contains('android:debuggable="false"')){throw 'Invalid test manifest'}
     $manifest="$d/AndroidManifest.xml"
@@ -98,7 +98,7 @@ if($Jit -and $X64) {
 }
 if($Phone60) {
     $output=if($X64){'MC1-X64-60-T18'}else{'MC1-ARM64-60-T18'}
-    if($Release){$output=if($X64){'Sandstorm-3.4.2-x64'}else{'Sandstorm-3.4.2-arm64'}}
+    if($Release){$output=if($X64){'Sandstorm-3.4.2-R2-x64'}else{'Sandstorm-3.4.2-R2-arm64'}}
     if($env:SAND_FASTMEM_LAB -eq '1') { $output+='-FastmemLab' }
     $opts=$opts -replace '^opt-level=1$','opt-level=3'
 }

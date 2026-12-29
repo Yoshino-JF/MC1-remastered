@@ -382,30 +382,16 @@ public final class Engine extends Activity {
         root.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->{
             if(r<=l || b<=t) return;
             if(canvas.getVisibility()!=View.VISIBLE) {
-                if(gate!=null && !option("classic",false)) {
-                    float aspect=Math.max(800f/480,Math.min(20f/9,(float)(r-l)/(b-t)));
-                    gameW=Math.min(1024,Math.round(480*aspect));
-                    gameH=Math.round(gameW/aspect);
-                }
-                pixelW=hd?Math.round(gameW*1.5f):gameW;
-                pixelH=hd?Math.round(gameH*1.5f):gameH;
-                if(nativePixels) {
-                    float fit=DisplayLayout.scale(r-l,b-t,gameW,gameH);
-                    pixelW=Math.round(gameW*fit);
-                    pixelH=Math.round(gameH*fit);
-                    if(Math.abs(pixelW-(r-l))<=2 && Math.abs(pixelH-(b-t))<=2) {
-                        pixelW=r-l; pixelH=b-t;
-                    }
-                }
-                Log.i("SandEngine","viewport "+gameW+"x"+gameH+" pixels "+pixelW+"x"+pixelH);
+                gameW=854; gameH=480;
+                float aspect=Math.max(854f/480,Math.min(20f/9,(float)(r-l)/(b-t)));
+                pixelH=nativePixels?Math.min(b-t,Math.round((r-l)/aspect)):(hd?720:480);
+                pixelW=Math.round(aspect*pixelH);
+                Log.i("SandEngine","854x480 UI, surface "+pixelW+"x"+pixelH);
                 canvas.getHolder().setFixedSize(pixelW,pixelH);
                 canvas.setVisibility(View.VISIBLE);
             }
-            float scale=DisplayLayout.scale(r-l,b-t,gameW,gameH);
-            int width=Math.round(gameW*scale),height=Math.round(gameH*scale);
-            if(nativePixels && pixelW<=r-l && pixelH<=b-t && Math.abs(width-pixelW)<=2 && Math.abs(height-pixelH)<=2) {
-                width=pixelW; height=pixelH;
-            }
+            float scale=DisplayLayout.scale(r-l,b-t,pixelW,pixelH);
+            int width=Math.round(pixelW*scale),height=Math.round(pixelH*scale);
             ViewGroup.LayoutParams current=canvas.getLayoutParams();
             if(current.width!=width || current.height!=height)
                 canvas.setLayoutParams(new FrameLayout.LayoutParams(width,height,Gravity.CENTER));

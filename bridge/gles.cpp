@@ -528,8 +528,20 @@ static uint32_t dispatch(std::string_view name,uint8_t *mem,size_t size,const ui
             checkDraw("setup",slot);
         }
         bind(state.array);
+        const auto &projection=state.matrices.projection.top;
+        const bool wide=projection[15]==0.f && state.sx>state.sy;
+        if(wide) {
+            auto adjusted=projection;
+            for(int i=0;i<16;i+=4) adjusted[i]*=state.sy/state.sx;
+            glMatrixMode(GL_PROJECTION);
+            glLoadMatrixf(adjusted.data());
+        }
         if(indexed) glDrawElements(a[0],count,a[2],indices);
         else glDrawArrays(a[0],a[1],count);
+        if(wide) {
+            glLoadMatrixf(projection.data());
+            glMatrixMode(state.matrices.mode);
+        }
         if(hud && state.hud.ammoBase>=0) {
             state.hud.fillAmmo();
             glDrawArrays(GL_TRIANGLE_STRIP,state.hud.ammoBase,4);
